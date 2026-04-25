@@ -1,4 +1,4 @@
-import Stitcher from '@/components/Stitcher'
+import RouteExplorer from '@/components/RouteExplorer'
 
 export default function Home() {
   return (
@@ -20,9 +20,9 @@ export default function Home() {
             lineHeight: 1.05,
             letterSpacing: '-0.02em',
             marginBottom: 28,
-            maxWidth: '14ch',
+            maxWidth: '15ch',
           }}>
-            See your route before you ride.
+            See your route come alive.
           </h1>
           <p style={{
             fontSize: 'clamp(1rem, 2vw, 1.2rem)',
@@ -30,21 +30,18 @@ export default function Home() {
             maxWidth: '48ch',
             lineHeight: 1.7,
           }}>
-            Upload a GPX track. We sample points along the route, fetch Street View
-            imagery at each one, and stitch it into a video you can watch before you go.
+            Upload a GPX track and explore it in 3D. We find publicly available photos
+            taken along the route and pin them to the map.
           </p>
         </div>
       </section>
 
       {/* Tool */}
-      <section style={{
-        padding: '100px 32px',
-        borderBottom: '1px solid var(--border)',
-      }}>
+      <section style={{ padding: '100px 32px', borderBottom: '1px solid var(--border)' }}>
         <div style={{ maxWidth: 1160, margin: '0 auto' }}>
           <div className="tool-grid">
             <div className="tool-sidebar">
-              <p className="label">01 — Generate</p>
+              <p className="label">01 — Explore</p>
               <h2 style={{
                 fontSize: 'clamp(1.6rem, 3vw, 2.4rem)',
                 fontWeight: 700,
@@ -56,10 +53,10 @@ export default function Home() {
               </h2>
               <p style={{ fontSize: '0.9rem', color: 'var(--muted)', lineHeight: 1.75 }}>
                 Supports any GPX track exported from Strava, Komoot, Garmin, or any
-                mapping app. We sample up to 60 points across the route.
+                mapping app. The route renders in 2.5D — tilt, rotate, and fly through it.
               </p>
             </div>
-            <Stitcher />
+            <RouteExplorer />
           </div>
         </div>
       </section>
@@ -76,7 +73,7 @@ export default function Home() {
             marginBottom: 64,
             maxWidth: '18ch',
           }}>
-            Three steps, one video.
+            Upload. Explore. Discover.
           </h2>
 
           <div className="steps-grid">
@@ -84,38 +81,28 @@ export default function Home() {
               {
                 n: '01',
                 title: 'Parse',
-                body: 'We extract every track point from your GPX file and compute the total route distance.',
+                body: 'We extract every track point from your GPX file and build the route geometry.',
               },
               {
                 n: '02',
-                title: 'Sample',
-                body: 'Points are sampled at even intervals — up to 60 frames — with headings calculated from the direction of travel.',
+                title: 'Search',
+                body: 'Wikimedia Commons is searched at intervals along the route for geotagged photos taken nearby.',
               },
               {
                 n: '03',
-                title: 'Stitch',
-                body: 'Street View images are fetched for each point and encoded into a loopable .webm video with crossfade transitions.',
+                title: 'Explore',
+                body: 'The route appears on a tilted 3D map. Gold markers show where public photos exist — click any to browse them.',
               },
             ].map(step => (
-              <div key={step.n} style={{
-                background: 'var(--surface)',
-                padding: '36px 32px',
-              }}>
+              <div key={step.n} style={{ background: 'var(--surface)', padding: '36px 32px' }}>
                 <p style={{
-                  fontSize: '0.65rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  color: 'var(--accent)',
-                  marginBottom: 20,
+                  fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.18em',
+                  textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 20,
                 }}>
                   {step.n}
                 </p>
                 <h3 style={{
-                  fontSize: '1.25rem',
-                  fontWeight: 700,
-                  letterSpacing: '-0.01em',
-                  marginBottom: 12,
+                  fontSize: '1.25rem', fontWeight: 700, letterSpacing: '-0.01em', marginBottom: 12,
                 }}>
                   {step.title}
                 </h3>
